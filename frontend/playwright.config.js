@@ -20,7 +20,15 @@ export default defineConfig({
         screenshot: 'only-on-failure',
     },
 
-    // 4. Configure which browser to test on (Chromium / Google Chrome)
+    // 4. Automatically start the Vite dev server if it isn't already running
+    webServer: {
+        command: 'npm run dev -- --port 5173 --strictPort',
+        url: 'http://localhost:5173',
+        reuseExistingServer: !process.env.CI,
+        timeout: 30 * 1000,
+    },
+
+    // 5. Configure which browser to test on (Chromium / Google Chrome)
     projects: [
         {
             name: 'chromium',

@@ -46,15 +46,15 @@ test.describe('Module 3: Full Expense Lifecycle & All Fields', () => {
         await page.waitForURL('/expenses', { timeout: 10000 });
 
         // 8. Verify the newly created expense card appears with its title and category
-        const expenseCard = page.locator(`div:has-text("${expenseTitle}")`).first();
+        const expenseCard = page.locator('div.rounded-3xl', { has: page.locator('p', { hasText: expenseTitle }) });
         await expect(expenseCard).toBeVisible();
 
         // 9. Click "More Details" on our new card to open the Details Modal
-        await page.click(`div:has(p:has-text("${expenseTitle}")) >> button:has-text("More Details")`);
+        await expenseCard.getByRole('button', { name: 'More Details' }).click();
 
         // 10. Assert that the Details Modal popped up with all info
         await expect(page.locator('text=Transaction Details')).toBeVisible();
-        await expect(page.locator(`text=${expenseTitle}`)).toBeVisible();
+        await expect(page.getByRole('heading', { name: expenseTitle })).toBeVisible();
 
         // 11. Close the modal by clicking the X button
         await page.click('button:has(svg.lucide-x)');
